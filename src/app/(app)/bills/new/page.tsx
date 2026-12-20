@@ -2,13 +2,13 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { splitUsageBased, splitEqual, splitPercentage } from "@/lib/calc";
+import { splitUsageBased, splitEqual, splitPercentage, tangedcoBill, tangedcoBreakdown } from "@/lib/calc";
 import { homesApi, billsApi, attachmentsApi, uploadToCloudinary, settingsApi, num, HomeDTO } from "@/lib/api";
 import { periodStartOf, periodLabel } from "@/lib/billing";
 import { inr, r2, sharePct } from "@/lib/format";
 import { Btn, Card, Field, inputCls, Badge, Loading, ApiErrorCard } from "@/components/ui";
 
-interface Row { homeId: string; homeName: string; prev: number; curr: number; }
+interface Row { homeId: string; homeName: string; occupant: string; prev: number; curr: number; }
 
 export default function NewBillPage() {
   const router = useRouter();
@@ -37,7 +37,7 @@ export default function NewBillPage() {
       const [r, s] = await Promise.all([homesApi.list(true), settingsApi.get().catch(() => null)]);
       const subs = r.homes.filter((h) => h.meter_type !== "MAIN");
       setHomes(subs);
-      setRows(subs.map((h) => ({ homeId: h.id, homeName: h.name, prev: 0, curr: 0 })));
+      setRows(subs.map((h) => ({ homeId: h.id, homeName: h.name, occupant: h.occupant, prev: 0, curr: 0 })));
       setPct(subs.map(() => Math.floor(100 / Math.max(1, subs.length))));
       if (s) { setInterval(Number(s.settings.billing_interval_months) || 1); setUnitPrice(num(s.settings.unit_price)); }
     } catch (e) { setLoadErr(e); }
@@ -47,7 +47,9 @@ export default function NewBillPage() {
   const mainUnits = mainCurr - mainPrev;
   const startYm = periodStartOf(month, interval);
   const label = periodLabel(startYm, month);
-  const calculated = unitPrice > 0 && mainUnits > 0 ? r2(mainUnits * unitPrice) : 0;
+  const slabBill = mainUnits > 0 ? tangedcoBill(mainUnits) : 0;
+  const slabBreakdown = mainUnits > 0 ? tangedcoBreakdown(mainUnits) : "";
+  const calculated = unitPrice > 0 && mainUnits > 0 ? r2(mainUnits * unitPrice) : slabBill > 0 ? slabBill : 0;
   let preview: { rows: { homeId: string; homeName: string; units: number; percent: number; amount: number }[]; commonUnits?: number; commonAmount?: number; error?: string } | null = null;
   // Preview-stage unit edits (usage method): full recompute off these units.
   const adjUnits = (id: string, fallback: number) => Math.max(0, pUnits[id] ?? fallback);
@@ -143,10 +145,16 @@ export default function NewBillPage() {
             <h2 className="font-bold">1 · EB bill + main meter</h2>
             <div className="mt-3 grid gap-3 md:grid-cols-2">
               <Field label={interval === 1 ? "Billing month" : "Billing period ends"}><input type="month" className={inputCls} value={month} onChange={(e) => setMonth(e.target.value)} /></Field>
-              <Field label="Bill amount (₹)" hint={calculated ? `${r2(mainUnits)} × ₹${unitPrice} = ₹${calculated.toLocaleString("en-IN")}` : "Entered directly from the EB bill — always the source of truth."}>
+              <Field label="Bill amount (₹)" hint={
+                mainUnits > 0
+                  ? unitPrice > 0
+                    ? `Flat rate: ${r2(mainUnits)} × ₹${unitPrice} = ₹${calculated.toLocaleString("en-IN")}`
+                    : slabBreakdown
+                  : "Entered directly from the EB bill — always the source of truth."
+              }>
                 <div className="flex gap-2">
                   <input type="number" className={inputCls} value={amount || ""} onChange={(e) => setAmount(Number(e.target.value))} placeholder="2400" />
-                  {calculated > 0 && <Btn variant="outline" className="shrink-0" onClick={() => setAmount(calculated)}>Use ₹{calculated}</Btn>}
+                  {calculated > 0 && <Btn variant="outline" className="shrink-0" onClick={() => setAmount(calculated)}>Use ₹{calculated.toLocaleString("en-IN")}</Btn>}
                 </div>
               </Field>
               <Field label="Main prev reading"><input type="number" className={inputCls} value={mainPrev || ""} onChange={(e) => setMainPrev(Number(e.target.value))} placeholder="9990" /></Field>
@@ -166,7 +174,7 @@ export default function NewBillPage() {
             <div className="mt-3 space-y-3">
               {rows.map((r, i) => (
                 <div key={r.homeId} className="rounded-xl bg-muted p-3">
-                  <p className="text-sm font-bold">{r.homeName}</p>
+                  <p className="text-sm font-bold">{r.homeName}{r.occupant ? <span className="ml-1.5 font-normal text-muted-foreground">· {r.occupant}</span> : null}</p>
                   <div className="mt-2 grid grid-cols-2 gap-2">
                     <Field label="Prev"><input type="number" className={inputCls} value={r.prev || ""} onChange={(e) => setRows(rows.map((x, j) => j === i ? { ...x, prev: Number(e.target.value) } : x))} /></Field>
                     <Field label="Curr"><input type="number" className={inputCls} value={r.curr || ""} onChange={(e) => setRows(rows.map((x, j) => j === i ? { ...x, curr: Number(e.target.value) } : x))} /></Field>

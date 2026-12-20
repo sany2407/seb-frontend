@@ -21,8 +21,11 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="mx-auto max-w-sm space-y-4 pt-8">
-      <h1 className="text-2xl font-bold">Sign in</h1>
+    <div className="space-y-6">
+      <div>
+        <h1 className="font-display text-3xl font-bold">Sign in</h1>
+        <p className="mt-1 text-sm text-muted-foreground">Welcome back — your meters missed you.</p>
+      </div>
       <Card>
         {err && <p className="mb-2 rounded-xl bg-destructive/10 px-3 py-2 text-sm font-medium text-destructive">{err}</p>}
         <div className="space-y-3">

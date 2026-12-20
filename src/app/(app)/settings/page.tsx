@@ -69,7 +69,7 @@ export default function SettingsPage() {
         )}
       </Card>
       <Card><h2 className="font-bold">Common-cost rule (MVP)</h2><div className="mt-2 flex gap-2"><Badge tone="blue">Proportional (default)</Badge><Badge tone="slate">Equal — later</Badge><Badge tone="slate">Assign to home — later</Badge></div><p className="mt-2 text-xs text-muted-foreground">Usage method already distributes common proportionally. Equal/assign options plug in here without changing calc.</p></Card>
-      <Card><h2 className="font-bold">Backend</h2><p className="text-sm text-muted-foreground">All data comes from the Express API + Supabase (`NEXT_PUBLIC_API_URL`). Photos live in Cloudinary; the DB stores URLs only.</p><div className="mt-2 flex gap-2"><Btn variant="outline" onClick={() => alert("Export CSV — next iteration.")}>Export CSV</Btn></div></Card>
+      <Card><h2 className="font-bold">Backend</h2><p className="text-sm text-muted-foreground">All data is stored in Supabase and served via the Express API (<code className="rounded bg-muted px-1 py-0.5 text-xs">NEXT_PUBLIC_API_URL</code>). Photos live in Cloudinary; the DB stores URLs only.</p><div className="mt-2 flex gap-2"><Btn variant="outline" onClick={() => alert("Export CSV — coming soon.")}>Export CSV</Btn></div></Card>
       <Card><h2 className="font-bold">Future</h2><p className="text-sm text-muted-foreground">OCR · WhatsApp/email reminders · TANGEDCO import · forecasting — architecture kept ready (pure calc lib, per-user rows, UUID keys).</p></Card>
     </div>
   );

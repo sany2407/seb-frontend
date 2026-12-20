@@ -1,4 +1,7 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+
+@source "../../src";
+
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
@@ -104,8 +107,8 @@
   --sidebar-accent-foreground: oklch(0.98 0.01 90);
   --sidebar-border: oklch(0.38 0.05 195);
   --sidebar-ring: oklch(0.83 0.15 80);
-  --display-font: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --body-font: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --display-font: "Newsreader", ui-serif, Georgia, serif;
+  --body-font: "Newsreader", ui-serif, Georgia, serif;
 }
 
 .dark {

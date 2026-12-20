@@ -22,8 +22,11 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="mx-auto max-w-sm space-y-4 pt-8">
-      <h1 className="text-2xl font-bold">Create account</h1>
+    <div className="space-y-6">
+      <div>
+        <h1 className="font-display text-3xl font-bold">Create account</h1>
+        <p className="mt-1 text-sm text-muted-foreground">Set up your meter workspace in a minute.</p>
+      </div>
       <Card>
         {err && <p className="mb-2 rounded-xl bg-destructive/10 px-3 py-2 text-sm font-medium text-destructive">{err}</p>}
         <div className="space-y-3">

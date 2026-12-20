@@ -1,11 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, DM_Sans } from "next/font/google";
+import { Newsreader } from "next/font/google";
 import "./globals.css";
-import { Shell } from "@/components/Shell";
 import { AuthProvider } from "@/lib/auth";
 
-const display = Space_Grotesk({ subsets: ["latin"], variable: "--display-font" });
-const body = DM_Sans({ subsets: ["latin"], variable: "--body-font" });
+const newsreader = Newsreader({ subsets: ["latin"], variable: "--display-font", style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
   title: "Shared EB Bill — Meter Management",
@@ -19,8 +17,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
-      <body><AuthProvider><Shell>{children}</Shell></AuthProvider></body>
+    <html lang="en" className={newsreader.variable}>
+      <body><AuthProvider>{children}</AuthProvider></body>
     </html>
   );
 }

@@ -15,7 +15,7 @@ export default function NotFound() {
       </p>
       <Card className="mt-6 w-full">
         <div className="flex flex-col gap-2">
-          <Link href="/"><Btn className="w-full"><House size={16} /> Back to dashboard</Btn></Link>
+          <Link href="/dashboard"><Btn className="w-full"><House size={16} /> Back to dashboard</Btn></Link>
           <Link href="/bills/new"><Btn variant="outline" className="w-full"><Plus size={16} /> New monthly bill</Btn></Link>
         </div>
       </Card>
