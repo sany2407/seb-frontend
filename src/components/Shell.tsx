@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, House, ReceiptIndianRupee, Gauge, Split, History, Settings, Plus, LogOut } from "lucide-react";
+import { LayoutDashboard, House, ReceiptIndianRupee, Gauge, Split, History, Settings, Plus, LogOut, Palette } from "lucide-react";
 import { cx } from "@/lib/format";
 import { useAuth } from "@/lib/auth";
 
@@ -13,6 +13,7 @@ const NAV = [
   { href: "/split", label: "Bill Split", icon: Split },
   { href: "/history", label: "History", icon: History },
   { href: "/settings", label: "Settings", icon: Settings },
+  { href: "/design", label: "Design system", icon: Palette },
 ];
 
 export function Shell({ children }: { children: React.ReactNode }) {

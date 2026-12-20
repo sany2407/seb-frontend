@@ -28,7 +28,7 @@ export default function BillsPage() {
       {bills.length === 0 && <Empty title="No bills yet" sub="Create your first monthly bill — it takes under 2 minutes." />}
       <div className="space-y-3">
         {bills.map((b) => (
-          <Link key={b.id} href={`/bills/${b.id}`}>
+          <Link key={b.id} href={`/bills/${b.id}`} className="block">
             <Card className="transition hover:shadow-md">
               <div className="flex items-center gap-3">
                 <div className="flex-1"><p className="font-bold">{b.month}</p><p className="text-xs text-muted-foreground">{b.bill_no} · {r2(num(b.main_units))} units · {r2(num(b.main_prev))}→{r2(num(b.main_curr))}</p></div>
