@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Shared EB Bill — Meter Management",
   description: "Split a single EB meter bill across homes with sub-meters.",
   manifest: "/manifest.json",
+  icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
 };
 
 export const viewport: Viewport = {

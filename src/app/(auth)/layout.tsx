@@ -1,4 +1,5 @@
 import { Zap } from "lucide-react";
+import Link from "next/link";
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -14,7 +15,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             backgroundSize: "3rem 3rem",
           }}
         />
-        <div className="relative flex items-center gap-3">
+        <Link href="/" className="relative flex items-center gap-3">
           <div className="grid h-11 w-11 place-items-center rounded-2xl bg-sidebar-primary text-sidebar-primary-foreground">
             <Zap size={22} />
           </div>
@@ -22,7 +23,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             <p className="font-display text-base font-bold leading-tight">Shared EB Bill</p>
             <p className="text-xs opacity-70">Meter Management</p>
           </div>
-        </div>
+        </Link>
         <div className="relative max-w-sm space-y-3">
           <h2 className="font-display text-3xl font-bold leading-tight">
             One meter, split fairly across every home.
@@ -36,7 +37,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
 
       {/* form panel */}
       <main className="flex flex-col px-6 py-8 md:items-center md:justify-center md:px-12">
-        <div className="flex items-center gap-3 md:hidden">
+        <Link href="/" className="flex items-center gap-3 md:hidden" aria-label="Back to Shared EB Bill home">
           <div className="grid h-10 w-10 place-items-center rounded-xl bg-primary text-primary-foreground">
             <Zap size={20} />
           </div>
@@ -44,8 +45,13 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             <p className="font-display text-sm font-bold leading-tight">Shared EB Bill</p>
             <p className="text-xs text-muted-foreground">Meter Management</p>
           </div>
+        </Link>
+        <div className="mt-10 w-full max-w-sm md:mt-0">
+          {children}
+          <Link href="/" className="mt-6 block text-center text-sm font-semibold text-muted-foreground transition hover:text-foreground">
+            ← Back to home
+          </Link>
         </div>
-        <div className="mt-10 w-full max-w-sm md:mt-0">{children}</div>
       </main>
     </div>
   );
