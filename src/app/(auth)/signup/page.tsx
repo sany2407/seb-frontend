@@ -16,7 +16,7 @@ export default function SignupPage() {
 
   async function go() {
     setErr(""); setBusy(true);
-    try { await signup(email, password, name); router.push("/split"); }
+    try { await signup(email, password, name); router.push("/dashboard"); }
     catch (e) { setErr(e instanceof Error ? e.message : "Sign-up failed"); }
     finally { setBusy(false); }
   }

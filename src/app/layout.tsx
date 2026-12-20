@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/lib/auth";
-
-const newsreader = Newsreader({ subsets: ["latin"], variable: "--display-font", style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
   title: "Shared EB Bill — Meter Management",
@@ -17,7 +14,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={newsreader.variable}>
+    <html lang="en">
       <body><AuthProvider>{children}</AuthProvider></body>
     </html>
   );

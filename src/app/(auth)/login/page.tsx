@@ -15,7 +15,7 @@ export default function LoginPage() {
 
   async function go() {
     setErr(""); setBusy(true);
-    try { await signin(email, password); router.push("/split"); }
+    try { await signin(email, password); router.push("/dashboard"); }
     catch (e) { setErr(e instanceof Error ? e.message : "Sign-in failed"); }
     finally { setBusy(false); }
   }
