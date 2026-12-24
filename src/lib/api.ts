@@ -147,8 +147,12 @@ export const settingsApi = {
   },
 };
 
-export const paymentsApi = {  create(b: { billId: string; amount: number; paidAt?: string; method?: string; ref?: string; screenshotUrl?: string }) {
+export const paymentsApi = {
+  create(b: { billId: string; amount: number; paidAt?: string; method?: string; ref?: string; screenshotUrl?: string }) {
     return api<{ paid: number; outstanding: number; status: string }>("/api/payments", { method: "POST", body: JSON.stringify(b) });
+  },
+  update(id: string, b: { amount?: number; paidAt?: string; method?: string | null; ref?: string | null }) {
+    return api<{ payment: PaymentDTO; paid: number; outstanding: number; status: string }>(`/api/payments/${id}`, { method: "PATCH", body: JSON.stringify(b) });
   },
 };
 

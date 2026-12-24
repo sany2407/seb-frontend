@@ -69,6 +69,11 @@
       "key": "readingId",
       "value": "",
       "type": "string"
+    },
+    {
+      "key": "paymentId",
+      "value": "",
+      "type": "string"
     }
   ],
   "item": [
@@ -511,6 +516,30 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"billId\": \"{{billId}}\",\n  \"amount\": 1000,\n  \"paidAt\": \"2026-10-15\",\n  \"method\": \"UPI\",\n  \"ref\": \"TXN-123\",\n  \"screenshotUrl\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update payment",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/payments/{{paymentId}}",
+            "description": "Edits a recorded payment and recalculates the linked bill paid total and status.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 1000,\n  \"paidAt\": \"2026-10-15\",\n  \"method\": \"UPI\",\n  \"ref\": \"TXN-123\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
