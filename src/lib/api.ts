@@ -97,6 +97,9 @@ export const readingsApi = {
   create(b: { meterId: string; homeId?: string | null; monthKey: string; month: string; prev: number; curr: number; meterReset?: boolean; notes?: string }) {
     return api<{ reading: ReadingDTO }>("/api/readings", { method: "POST", body: JSON.stringify(b) });
   },
+  update(id: string, b: { meterId: string; homeId?: string | null; monthKey: string; month: string; prev: number; curr: number; meterReset?: boolean; notes?: string }) {
+    return api<{ reading: ReadingDTO }>(`/api/readings/${id}`, { method: "PATCH", body: JSON.stringify(b) });
+  },
 };
 
 export const billsApi = {

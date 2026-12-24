@@ -1,0 +1,628 @@
+{
+  "info": {
+    "name": "Shared EB Bill API",
+    "description": "Postman collection for the Shared EB Bill backend. The base URL and IDs are configurable collection variables; sign-in and sign-up save returned tokens for authenticated requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000",
+      "type": "string"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refreshToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "homeId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "meterId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "billId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "attachmentId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "monthKey",
+      "value": "2026-10",
+      "type": "string"
+    },
+    {
+      "key": "year",
+      "value": "2026",
+      "type": "string"
+    },
+    {
+      "key": "month",
+      "value": "10",
+      "type": "string"
+    },
+    {
+      "key": "readingId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Sign up",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/signup",
+            "description": "Creates an account and stores returned access/refresh tokens in collection variables.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"name@example.com\",\n  \"password\": \"change-me\",\n  \"displayName\": \"Sanya\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const data = pm.response.json();",
+                  "  if (data.session?.access_token) pm.collectionVariables.set(\"accessToken\", data.session.access_token);",
+                  "  if (data.session?.refresh_token) pm.collectionVariables.set(\"refreshToken\", data.session.refresh_token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign in",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/signin",
+            "description": "Signs in and stores returned access/refresh tokens in collection variables.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"name@example.com\",\n  \"password\": \"change-me\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const data = pm.response.json();",
+                  "  if (data.session?.access_token) pm.collectionVariables.set(\"accessToken\", data.session.access_token);",
+                  "  if (data.session?.refresh_token) pm.collectionVariables.set(\"refreshToken\", data.session.refresh_token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get current user",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/auth/me",
+            "description": "Returns the signed-in user. Uses the collection Bearer token."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Homes and meters",
+      "item": [
+        {
+          "name": "List homes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/homes",
+            "description": "GET /api/homes"
+          },
+          "response": []
+        },
+        {
+          "name": "List active homes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/homes?active=true",
+            "description": "GET /api/homes"
+          },
+          "response": []
+        },
+        {
+          "name": "Create home",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/homes",
+            "description": "POST /api/homes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"North flat\",\n  \"occupant\": \"Asha\",\n  \"meterNo\": \"SUB-001\",\n  \"meterType\": \"SUB\",\n  \"notes\": \"Optional notes\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update home",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/homes/{{homeId}}",
+            "description": "PATCH /api/homes/{{homeId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"North flat\",\n  \"occupant\": \"Asha\",\n  \"meterNo\": \"SUB-001\",\n  \"notes\": \"Updated notes\",\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deactivate home",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/homes/{{homeId}}",
+            "description": "PATCH /api/homes/{{homeId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"active\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete home",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/homes/{{homeId}}",
+            "description": "Deletes or deactivates a home according to backend behavior."
+          },
+          "response": []
+        },
+        {
+          "name": "Hard delete home",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/homes/{{homeId}}?hard=true",
+            "description": "Requests a hard delete. Use with care; confirm backend behavior first."
+          },
+          "response": []
+        },
+        {
+          "name": "List meters",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/meters",
+            "description": "GET /api/meters"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Readings",
+      "item": [
+        {
+          "name": "List readings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/readings",
+            "description": "GET /api/readings"
+          },
+          "response": []
+        },
+        {
+          "name": "Filter readings by month and home",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/readings?monthKey={{monthKey}}&homeId={{homeId}}",
+            "description": "GET /api/readings"
+          },
+          "response": []
+        },
+        {
+          "name": "Create reading",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/readings",
+            "description": "POST /api/readings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"meterId\": \"{{meterId}}\",\n  \"homeId\": \"{{homeId}}\",\n  \"monthKey\": \"{{monthKey}}\",\n  \"month\": \"Oct 2026\",\n  \"prev\": 1200,\n  \"curr\": 1450,\n  \"meterReset\": false,\n  \"notes\": \"Optional reading notes\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update reading",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/readings/{{readingId}}",
+            "description": "Updates a saved reading and recalculates its units. Sends the complete reading payload; meter ownership and home-to-meter association are validated by the backend.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"meterId\": \"{{meterId}}\",\n  \"homeId\": \"{{homeId}}\",\n  \"monthKey\": \"{{monthKey}}\",\n  \"month\": \"Oct 2026\",\n  \"prev\": 1200,\n  \"curr\": 1450,\n  \"meterReset\": false,\n  \"notes\": \"Corrected meter reading\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Bills",
+      "item": [
+        {
+          "name": "List bills",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/bills",
+            "description": "GET /api/bills"
+          },
+          "response": []
+        },
+        {
+          "name": "Filter bills by status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/bills?status=Pending",
+            "description": "GET /api/bills"
+          },
+          "response": []
+        },
+        {
+          "name": "Get bill details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/bills/{{billId}}",
+            "description": "GET /api/bills/{{billId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Create bill with usage split",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/bills",
+            "description": "Creates a bill and split rows. `method` is usage, equal, or percentage. Match readings/finalRows to actual homes; amounts should sum to amount.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"monthKey\": \"{{monthKey}}\",\n  \"month\": \"Oct 2026\",\n  \"billNo\": \"EB-2026-10\",\n  \"mainPrev\": 36906.5,\n  \"mainCurr\": 37496,\n  \"amount\": 3645,\n  \"billDate\": \"2026-10-01\",\n  \"dueDate\": \"2026-10-20\",\n  \"method\": \"usage\",\n  \"notes\": \"Optional bill notes\",\n  \"periodStart\": \"2026-10-01\",\n  \"periodEnd\": \"2026-10-31\",\n  \"unitPrice\": 0,\n  \"readings\": [\n    {\n      \"homeId\": \"{{homeId}}\",\n      \"homeName\": \"North flat\",\n      \"prev\": 1200,\n      \"curr\": 1450\n    }\n  ],\n  \"finalRows\": [\n    {\n      \"homeId\": \"{{homeId}}\",\n      \"amount\": 3645\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update bill",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/bills/{{billId}}",
+            "description": "PATCH /api/bills/{{billId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dueDate\": \"2026-10-25\",\n  \"notes\": \"Updated bill notes\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Splits",
+      "item": [
+        {
+          "name": "Get monthly split",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/splits/{{year}}/{{month}}",
+            "description": "GET /api/splits/{{year}}/{{month}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Save monthly split",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/splits/{{year}}/{{month}}",
+            "description": "PUT /api/splits/{{year}}/{{month}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"month\": \"Oct 2026\",\n  \"totalBill\": 3645,\n  \"mainUnits\": 589.5,\n  \"mainPrev\": 36906.5,\n  \"mainCurr\": 37496,\n  \"method\": \"usage\",\n  \"rows\": [\n    {\n      \"homeId\": \"{{homeId}}\",\n      \"homeName\": \"North flat\",\n      \"units\": 250,\n      \"percent\": 42.4,\n      \"amount\": 1545\n    }\n  ],\n  \"commonUnits\": 0,\n  \"commonAmount\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Payments",
+      "item": [
+        {
+          "name": "Record payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/payments",
+            "description": "POST /api/payments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"billId\": \"{{billId}}\",\n  \"amount\": 1000,\n  \"paidAt\": \"2026-10-15\",\n  \"method\": \"UPI\",\n  \"ref\": \"TXN-123\",\n  \"screenshotUrl\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Settings",
+      "item": [
+        {
+          "name": "Get settings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/settings",
+            "description": "GET /api/settings"
+          },
+          "response": []
+        },
+        {
+          "name": "Save settings",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/settings",
+            "description": "PUT /api/settings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"billingIntervalMonths\": 1,\n  \"unitPrice\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Attachments and uploads",
+      "item": [
+        {
+          "name": "Create attachment record",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/attachments",
+            "description": "POST /api/attachments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ownerType\": \"EB_BILL\",\n  \"ownerId\": \"{{billId}}\",\n  \"fileName\": \"eb-bill-october.pdf\",\n  \"fileUrl\": \"https://example.com/file.pdf\",\n  \"fileType\": \"application/pdf\",\n  \"fileSize\": 12345,\n  \"attachmentType\": \"EB_BILL\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete attachment",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/attachments/{{attachmentId}}",
+            "description": "DELETE /api/attachments/{{attachmentId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Get signed upload parameters",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/uploads/sign",
+            "description": "Returns Cloudinary upload URL and signed fields. Upload the file directly to the returned URL; this backend route only signs the upload.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"folder\": \"eb-bills\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
